@@ -926,6 +926,7 @@ function AuthScreen({ error, setError }: { error: string; setError: (value: stri
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
+  const [googleBusy, setGoogleBusy] = useState(false)
   const [notice, setNotice] = useState('')
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -943,6 +944,24 @@ function AuthScreen({ error, setError }: { error: string; setError: (value: stri
       setNotice('Check your email to confirm your account, then sign in.')
     }
     setBusy(false)
+  }
+
+  const signInWithGoogle = async () => {
+    if (!supabase) return
+    setGoogleBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      })
+      if (oauthError) setError(oauthError.message)
+    } catch (oauthError) {
+      setError(oauthError instanceof Error ? oauthError.message : 'Could not start Google sign-in.')
+    } finally {
+      setGoogleBusy(false)
+    }
   }
 
   return (
@@ -965,11 +984,29 @@ function AuthScreen({ error, setError }: { error: string; setError: (value: stri
           <span className="eyebrow">{mode === 'sign-in' ? 'WELCOME BACK' : 'START WITH A CLEAN SLATE'}</span>
           <h2>{mode === 'sign-in' ? 'Sign in to Spendwise' : 'Create your account'}</h2>
           <p>{mode === 'sign-in' ? 'Pick up where you left off.' : 'Your budget and expenses stay yours.'}</p>
+          <button
+            aria-busy={googleBusy}
+            className="auth-google"
+            disabled={busy || googleBusy}
+            onClick={() => void signInWithGoogle()}
+            type="button"
+          >
+            <span className="auth-google-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="25" height="25">
+                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.5 9.5 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8z" />
+                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.5H5.8v5.2A20 20 0 0 0 24 44z" />
+                <path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.5V15H5.8a20 20 0 0 0 0 18l6.8-5.3z" />
+                <path fill="#EA4335" d="M24 11.7c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.7 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.2C14.2 15.3 18.7 11.7 24 11.7z" />
+              </svg>
+            </span>
+            <span>{googleBusy ? 'Connecting to Google...' : mode === 'sign-in' ? 'Sign in with Google' : 'Sign up with Google'}</span>
+          </button>
+          <div className="auth-divider"><span>or use email</span></div>
           <label className="form-field"><span>Email address</span><input autoComplete="email" onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required type="email" value={email} /></label>
           <label className="form-field"><span>Password</span><input autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} minLength={8} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" required type="password" value={password} /></label>
           {error && <p className="form-error" role="alert">{error}</p>}
           {notice && <p className="form-success" role="status">{notice}</p>}
-          <button className="button button-primary auth-submit" disabled={busy} type="submit">{busy ? <span className="spinner-small" /> : mode === 'sign-in' ? 'Sign in' : 'Create account'}<ArrowRight size={16} /></button>
+          <button className="button button-primary auth-submit" disabled={busy || googleBusy} type="submit">{busy ? <span className="spinner-small" /> : mode === 'sign-in' ? 'Sign in' : 'Create account'}<ArrowRight size={16} /></button>
           <p className="auth-switch">
             {mode === 'sign-in' ? 'New to Spendwise?' : 'Already have an account?'}
             <button onClick={() => { setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in'); setError(''); setNotice('') }} type="button">{mode === 'sign-in' ? 'Create account' : 'Sign in'}</button>
