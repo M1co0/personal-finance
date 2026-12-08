@@ -25,25 +25,6 @@ Spendwise helps you keep track of expenses, plan monthly budgets, and see where 
 
 Your expenses and budgets are saved online and private to your account. The live app requires an account; demo mode is available only when running the app locally without Supabase settings.
 
-### Set up Google sign-in
-
-Google sign-in uses Supabase Auth. Configure the provider before deploying the code that adds the Google button:
-
-1. In Google Cloud Console, select or create a project and configure its OAuth consent screen. Use an external audience for a public portfolio app; while the consent screen is in testing, add the Google accounts you will use as test users.
-2. Create an OAuth client ID with application type **Web application**. Add these app origins as **Authorized JavaScript origins**:
-
-   ```text
-   https://spendwise-personal-finance-dashboar.vercel.app
-   http://localhost:5173
-   ```
-
-3. In Supabase, open **Authentication → Sign In / Providers → Google** and enable Google. Copy the callback URL shown there, then add that exact value to the Google OAuth client's **Authorized redirect URIs**. It usually looks like `https://<your-project-ref>.supabase.co/auth/v1/callback`; this is the Supabase callback, not the Spendwise website URL.
-4. Copy the Google OAuth client ID and client secret into the Supabase Google provider settings and save. Do not put the client secret in this repository, `.env.local`, or Vercel frontend environment variables.
-5. In Supabase, open **Authentication → URL Configuration**. Set the Site URL to `https://spendwise-personal-finance-dashboar.vercel.app` and add `https://spendwise-personal-finance-dashboar.vercel.app` and `http://localhost:5173/**` to the allowed redirect URLs. If testing a Vercel preview deployment, add that preview URL there too.
-6. After deploying the updated app, select **Sign in with Google** or **Sign up with Google** on the auth screen. Supabase creates a user on their first successful Google sign-in and signs returning users in.
-
-The app returns users to the current site origin after Google authentication. The existing Supabase URL and publishable/anon key are still required; no Google secret belongs in the frontend.
-
 ## Developer setup (optional)
 
 To run the project on your computer, install Node.js, open this folder in a terminal, and run:
