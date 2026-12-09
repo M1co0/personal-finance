@@ -6,10 +6,6 @@ Spendwise helps you keep track of expenses, plan monthly budgets, and see where 
 
 > This is a portfolio project with fictional sample data, not a bank service or financial advice. Avoid entering sensitive real financial information.
 
-## Open Spendwise
-
-[Launch the live app](https://spendwise-personal-finance-dashboar.vercel.app)
-
 ## What you can do
 
 - Record and remove expenses by category.
@@ -20,7 +16,7 @@ Spendwise helps you keep track of expenses, plan monthly budgets, and see where 
 
 ## Start using the live app
 
-1. Open Spendwise using the link above.
+1. Open Spendwise using the link at the top of this page.
 2. Select **Create account** and enter your email and a password.
 3. If asked, confirm your email using the message Supabase sends you.
 4. Sign in, then add an expense or set a monthly budget.
