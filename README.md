@@ -2,6 +2,8 @@
 
 Spendwise helps you keep track of expenses, plan monthly budgets, and see where your money goes. It works on desktop and mobile.
 
+**[Open the live app →](https://spendwise-personal-finance-dashboar.vercel.app)**
+
 > This is a portfolio project with fictional sample data, not a bank service or financial advice. Avoid entering sensitive real financial information.
 
 ## Open Spendwise
